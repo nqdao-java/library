@@ -24,7 +24,7 @@ public class AdminBookItemController {
     @GetMapping
     public String list(@RequestParam(name = "q", required = false) String q, Model model) {
         model.addAttribute("items", bookItemService.search(q));
-        log.debug("Check" +bookItemService.search(q));
+        log.info("check: " +bookItemService.search(q));
         model.addAttribute("q", q);
         return "admin/book-items/list";
     }

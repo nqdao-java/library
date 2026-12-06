@@ -6,7 +6,7 @@
         <div class="table-responsive">
           <table class="table table-striped align-middle">
             <thead class="table-light">
-              <tr><th>#</th><th>Người mượn</th><th>Sách</th><th>Số ngày quá hạn</th><th>Số tiền</th><th>Trạng thái</th><th>Thao tác</th></tr>
+              <tr><th>#</th><th>Người mượn</th><th>Sách</th><th>Số tiền</th><th>Trạng thái</th><th>Thao tác</th></tr>
             </thead>
             <tbody>
               <tr th:each="fine,iter : ${fines}">
@@ -15,7 +15,6 @@
                 <td th:text="${fine.loan.bookItem.book.title}">Book</td>
                 <td th:text="${fine.amount}">0</td>
                 <td th:text="${fine.paid}"></td>
-                <td th:text="${fine.createdAt}"></td>
                 <td>
                   <form th:if="${!fine.paid}" th:action="@{/admin/fines/{id}/pay(id=${fine.id})}" method="post" class="d-inline">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />

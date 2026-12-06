@@ -1,6 +1,7 @@
 package libraryManager.entity;
 
 import jakarta.persistence.*;
+import libraryManager.entity.Enum.EFineStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -24,7 +25,9 @@ public class Fine {
 
     private LocalDateTime paidAt;
 
-    @PrePersist
+    private Integer overdueDays = 0;
+
+       @PrePersist
     public void prePersist() { createdAt = LocalDateTime.now(); }
 
     public Long getId() { return id; }
@@ -39,4 +42,7 @@ public class Fine {
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getPaidAt() { return paidAt; }
     public void setPaidAt(LocalDateTime paidAt) { this.paidAt = paidAt; }
+    public Integer getOverdueDays() { return overdueDays; }
+    public void setOverdueDays(Integer overdueDays) { this.overdueDays = overdueDays; }
+
 }

@@ -1,4 +1,5 @@
 package libraryManager.service;
+import libraryManager.entity.Enum.EFineStatus;
 import libraryManager.entity.Fine;
 import libraryManager.entity.Loan;
 import libraryManager.repository.FineRepository;

@@ -37,7 +37,7 @@ public class LoanController {
         return "redirect:/admin/loans";
     }
 
-    @PostMapping("/{id}/return")
+    @PostMapping("/{id}")
     public String returnLoan(@PathVariable("id") Long id) {
         loanService.returnBook(id);
         return "redirect:/admin/loans";

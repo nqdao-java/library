@@ -3,6 +3,7 @@ package libraryManager.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 @Entity
 @Table(name = "loans")
@@ -23,6 +24,13 @@ public class Loan {
     private LocalDate dueDate;
 
     private LocalDate returnDate;
+
+    @Transient
+    public long getOverdueDays() {
+        if (dueDate == null) return 0;
+        LocalDate end = returnDate != null ? returnDate : LocalDate.now();
+        return Math.max(0, ChronoUnit.DAYS.between(dueDate, end));
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

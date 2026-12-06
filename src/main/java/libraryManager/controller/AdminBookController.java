@@ -66,25 +66,25 @@ public class AdminBookController {
         return "admin/books/detail";
     }
 
-    @GetMapping("/books")
+   @GetMapping("/books")
     public String listBooks(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) Long categoryId,
             Model model) {
 
-        model.addAttribute("categories", categoryService.listAll());
+       model.addAttribute("categories", categoryService.listAll());
 
-        List<Book> books;
-        if (categoryId != null || (q != null && !q.isEmpty())) {
-            books = bookService.search(q, categoryId);
-        } else {
-            books = bookService.findAll();
-        }
+       List<Book> books;
+       if (categoryId != null || (q != null && !q.isEmpty())) {
+           books = bookService.search(q, categoryId);
+       } else {
+           books = bookService.findAll();
+       }
 
-        model.addAttribute("books", books);
-        model.addAttribute("q", q);
-        model.addAttribute("selectedCatId", categoryId); // Giữ trạng thái đã chọn trên dropdown
+       model.addAttribute("books", books);
+       model.addAttribute("q", q);
+       model.addAttribute("selectedCatId", categoryId); // Giữ trạng thái đã chọn trên dropdown
 
-        return "books/index";
-    }
+       return "books/index";
+   }
 }

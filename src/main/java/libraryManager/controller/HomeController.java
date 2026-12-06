@@ -20,7 +20,7 @@ public class HomeController {
         this.bookService = bookService;
         this.categoryService = categoryService;
     }
-    @GetMapping({"/","/books"})
+    @GetMapping({"/",""})
     public String listBooks(@RequestParam(name = "q", required = false) String q, Model model) {
 
         List<Category> categories = categoryService.listAll();
