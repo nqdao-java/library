@@ -5,26 +5,44 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+/**
+ * Thực thể đại diện cho giao dịch/phiếu mượn trả sách ({@code Loan}).
+ * <p>
+ * Ánh xạ tới bảng {@code loans}. Ghi nhận bản sao sách được mượn ({@link BookItem}),
+ * người mượn, ngày mượn, hạn trả và ngày trả thực tế.
+ */
 @Entity
 @Table(name = "loans")
 public class Loan {
 
+    /** Khóa chính tự tăng của phiếu mượn. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /** Bản sao vật lý được mượn trong giao dịch này. */
     @ManyToOne
     @JoinColumn(name = "book_item_id")
     private BookItem bookItem;
 
+    /** Họ tên hoặc định danh người mượn sách. */
     private String borrowerName;
 
+    /** Ngày lập phiếu mượn. */
     private LocalDate borrowDate;
 
+    /** Ngày hẹn phải trả sách. */
     private LocalDate dueDate;
 
+    /** Ngày trả sách thực tế ({@code null} nếu phiếu mượn đang mở). */
     private LocalDate returnDate;
 
+    /**
+     * Tính số ngày quá hạn của phiếu mượn dựa trên {@code dueDate} và {@code returnDate}
+     * (hoặc ngày hiện tại nếu chưa trả sách).
+     *
+     * @return số ngày quá hạn (>= 0)
+     */
     @Transient
     public long getOverdueDays() {
         if (dueDate == null) return 0;

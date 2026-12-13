@@ -15,7 +15,7 @@
             <i class="bi bi-book-half me-2"></i>
             <span th:text="${book.title}">Tên Sách</span>
           </h4>
-          <span th:classappend="${book.status == 'AVAILABLE' ? 'badge bg-success' : 'badge bg-warning text-dark'}"
+          <span th:classappend="${book.status?.name() == 'AVAILABLE' ? 'badge bg-success' : 'badge bg-warning text-dark'}"
                 class="px-3 py-2"
                 th:text="${book.status}">
             Trạng thái

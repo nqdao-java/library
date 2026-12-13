@@ -18,7 +18,7 @@
           <ul class="navbar-nav me-auto">
             <li class="nav-item"><a class="nav-link" th:href="@{/}">Trang chủ</a></li>
             <li class="nav-item"><a class="nav-link" th:href="@{/books}">Sách</a></li>
-            <li class="nav-item dropdown" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+            <li class="nav-item dropdown" th:if="${#authorization.expression('hasAnyRole(''ADMIN'', ''LIBRARIAN'')')}">
               <a class="nav-link dropdown-toggle" href="#" id="adminMenu" role="button" data-bs-toggle="dropdown">Quản trị</a>
               <ul class="dropdown-menu" aria-labelledby="adminMenu">
                 <li><a class="dropdown-item" th:href="@{/admin/home}">Trang quản trị</a></li>
@@ -45,7 +45,7 @@
             </li>
             <li class="nav-item" th:if="${#authentication.name == 'anonymousUser'}"><a class="nav-link" th:href="@{/auth/login}">Đăng nhập</a></li>
           </ul>
-        </div>`
+        </div>
       </div>
     </nav>
     <div class="container">
