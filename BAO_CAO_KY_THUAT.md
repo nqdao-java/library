@@ -354,18 +354,21 @@ Trong quá trình rà soát và hoàn thiện dự án `libraryManager`, các h�
 
 ---
 
-### 2.3. Hướng dẫn đưa mã nguồn lên GitHub
-Hiện tại thư mục `C:\Users\Admin\IdeaProjects\libraryManager` chưa gắn remote GitHub. Để đẩy toàn bộ mã nguồn đã tối ưu lên GitHub cá nhân:
+### 2.3. Liên kết mã nguồn GitHub (Repository chính thức)
+- **Link Repository GitHub:** `https://github.com/nqdao-java/library`
+- **Nhánh chứa mã nguồn hoàn thiện:** `master` (`https://github.com/nqdao-java/library/tree/master`)
+- **Liên kết nhanh tới các gói mã nguồn cá nhân thực hiện:**
+  - Tầng Điều khiển (Controllers): `https://github.com/nqdao-java/library/tree/master/src/main/java/libraryManager/controller`
+  - Tầng Nghiệp vụ (Services): `https://github.com/nqdao-java/library/tree/master/src/main/java/libraryManager/service`
+  - Tầng Truy xuất dữ liệu (Repositories): `https://github.com/nqdao-java/library/tree/master/src/main/java/libraryManager/repository`
+  - Tầng Thực thể (Entities): `https://github.com/nqdao-java/library/tree/master/src/main/java/libraryManager/entity`
+  - Giao diện Thymeleaf: `https://github.com/nqdao-java/library/tree/master/src/main/resources/libraryWed`
+  - Kiểm thử đơn vị (Unit Tests): `https://github.com/nqdao-java/library/tree/master/src/test/java`
 
-1. Tạo một repository mới trên GitHub (ví dụ: `library-manager-spring-boot`).
-2. Mở PowerShell tại thư mục dự án và chạy lần lượt các lệnh sau:
-   ```powershell
-   cd C:\Users\Admin\IdeaProjects\libraryManager
-   git init
-   git add .
-   git commit -m "Optimize libraryManager source code, add Javadoc, unit tests, and technical report"
-   git branch -M main
-   git remote add origin https://github.com/<ten-tai-khoan>/library-manager-spring-boot.git
-   git push -u origin main
-   ```
-3. Sau khi push thành công, dán đường link repository GitHub vào mục nộp bài của báo cáo.
+**Lệnh đồng bộ mã nguồn lên GitHub:**
+```powershell
+cd C:\Users\Admin\IdeaProjects\libraryManager
+git add .
+git commit -m "Update technical report with GitHub links"
+git push origin master
+```
